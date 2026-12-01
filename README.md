@@ -8,3 +8,5 @@ GitHub Pages에 6개 파일을 루트에 업로드하세요. Safari에서 접속
 
 ## v5.1 한국어 뉴스
 기존 .github/workflows/news.yml을 새 파일 내용으로 교체하고 rss.py, app.js, index.html, sw.js를 덮어쓴 뒤 Actions에서 Refresh public RSS headlines를 실행합니다. Argos Translate의 영어→한국어 모델을 GitHub runner에서 설치하여 번역합니다. 모델 또는 설치 실패 시 영어 원문을 표시합니다. 브라우저 직접 RSS(종목 포함)는 번역되지 않을 수 있습니다. 실제 모델 다운로드 및 배포는 미검증입니다.
+
+V5.2: 한국어 RSS 및 Marian 번역 모델 시도, 번역 상태 표시, 외부 지표 미확보 구분 및 VIX 자동 반영(조회 성공 시). 모델 다운로드와 실제 배포는 미검증.
