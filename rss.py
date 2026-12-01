@@ -9,3 +9,22 @@ for category,source,url in feeds:
     except Exception as e: print(source,category,type(e).__name__)
 if not items: raise SystemExit('No feeds available; preserve previous snapshot')
 pathlib.Path('news.json').write_text(json.dumps(dict(updated=datetime.datetime.now(datetime.timezone.utc).isoformat(),items=items),ensure_ascii=False),encoding='utf-8')
+
+# Local open-source translation; retain originals on any failure.
+try:
+    import argostranslate.package as pkg
+    import argostranslate.translate as tr
+    langs=tr.get_installed_languages()
+    if not any(x.code=='ko' for x in langs) or not any(x.code=='en' for x in langs):
+        pkg.update_package_index()
+        model=next((p for p in pkg.get_available_packages() if p.from_code=='en' and p.to_code=='ko'),None)
+        if model is None: raise RuntimeError('English-Korean model unavailable')
+        pkg.install_from_path(model.download())
+    for item in items:
+        try:
+            if item.get('title'):
+                translated=tr.translate(item['title'],'en','ko')
+                if translated and translated!=item['title']: item['title_ko']=translated
+        except Exception as e: print('Translation failed:',type(e).__name__)
+except Exception as e: print('Translation unavailable:',type(e).__name__,str(e))
+pathlib.Path('news.json').write_text(json.dumps(dict(updated=datetime.datetime.now(datetime.timezone.utc).isoformat(),items=items),ensure_ascii=False),encoding='utf-8')
